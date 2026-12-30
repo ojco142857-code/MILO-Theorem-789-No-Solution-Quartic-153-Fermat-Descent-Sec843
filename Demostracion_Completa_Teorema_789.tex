@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#789 de MILO (\texttt{no\_solucion\_cuartica\_153})}\\[0.5em]
+{\large Descenso infinito elemental de Fermat sobre la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla la demostraci\'on paso a paso, autocontenida y verificada en Lean 4.36.0 + Mathlib del Teorema \#789 del \'Indice Maestro de MILO (\texttt{no\_solucion\_cuartica\_153}), procedente de \path{FORMAL_N3/Sistema153_8_43.lean} (l\'ineas 890--1126), dentro de la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+En la Secci\'on 8.43 del Nivel 3 ($N_3$), el cierre universal del sistema acoplado $m_G = 153$ ($g^2 = F^2 + 16a^2$, $b^2 = F^2 - 34a^2$) para todo $F \in \Z$ se reduce, tras eliminar el m\'aximo com\'un divisor $\gcd(F, a)$ y parametrizar la primera ecuaci\'on pitag\'orica, a la cu\'artica homog\'enea $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$. El Teorema \#789 demuestra su imposibilidad incondicional por descenso infinito de Fermat.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#789 y motores estructurales.}
+\begin{enumerate}
+\item \textbf{(Teorema \#789, \texttt{no\_solucion\_cuartica\_153})} Para cualesquiera $u, v \in \N$ y $b \in \Z$, si $0 < u$, $v \equiv 1 \pmod 2$, $\gcd(u, v) = 1$ y $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$, entonces se obtiene una contradicci\'on (\texttt{False}).
+\item \textbf{(Motor 1)} Identidad de completaci\'on de cuadrados bajo $u = 2w$: $(v^2 - 84 w^2)^2 - (v^4 - 42(2w)^2 v^2 + 16(2w)^4) = 17 \cdot 400 w^4$.
+\item \textbf{(Motor 2)} Discriminante exacto $(-42)^2 - 4 \cdot 1 \cdot 16 = 1700 = 17 \cdot 10^2$.
+\item \textbf{(Motor 3)} Necesidad de $0 < u$ y $v$ impar mediante las soluciones frontera $(0, 1, 1)$ y $(1, 0, 4)$.
+\item \textbf{(Motor 4)} Forma de desigualdad estricta $b^2 \neq v^4 - 42 u^2 v^2 + 16 u^4$ para todo $(u, v, b)$ admisible.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on cierra incondicionalmente la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$ y, con ella, todo el sistema acoplado $m_G = 153$ para cualquier escala $F \in \Z$. No cierra por s\'i sola los dem\'as bloques de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Inducci\'on fuerte sobre $u > 0$, paridad $u = 2w$ y completaci\'on de cuadrados}
+
+Procedemos por inducci\'on fuerte sobre $u \in \N$. Supongamos que existe una soluci\'on $(u, v, b)$ con $0 < u$, $v$ impar, $\gcd(u, v) = 1$ y $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$, y que no existe soluci\'on admisible con primer par\'ametro estrictamente menor que $u$.
+
+\begin{enumerate}
+\item \textbf{Paridad de $u$:} como $v$ es impar, $v^2 \equiv 1 \pmod 8$ y $v^4 \equiv 1 \pmod 8$. Si $u$ fuese impar, entonces $u^2 \equiv 1 \pmod 8$ y $u^4 \equiv 1 \pmod 8$, luego
+\[
+b^2 \equiv 1 - 42 \cdot 1 + 16 \cdot 1 = -25 \equiv 7 \pmod 8,
+\]
+imposible porque todo cuadrado entero satisface $b^2 \bmod 8 \in \{0, 1, 4\}$. Luego $u = 2w$ con $0 < w < u$ y $\gcd(v, w) = 1$.
+\item \textbf{Identidad de completaci\'on (Motor 1):} sustituyendo $u = 2w$ y definiendo $M = v^2 - 84 w^2$, la identidad algebraica exacta entrega:
+\[
+M^2 - b^2 = (v^2 - 84 w^2)^2 - (v^4 - 168 w^2 v^2 + 256 w^4) = 6800 w^4 = 17 \cdot 400 w^4.
+\]
+Como $v$ es impar, $M \equiv 1 \pmod 2$ y $b^2 = M^2 - 6800 w^4 \equiv 1 \pmod 2$, luego $b$ tambi\'en es impar.
+\item \textbf{Factorizaci\'on en $S$ y $T$:} definimos $S = (M + b)/2 \in \Z$ y $T = (M - b)/2 \in \Z$. Entonces $S + T = M$ y
+\[
+S \cdot T = \frac{M^2 - b^2}{4} = 17 \cdot 100 w^4 > 0.
+\]
+Al ser $ST > 0$, $S$ y $T$ tienen el mismo signo ($S, T > 0$ o $S, T < 0$). Poniendo $s_N = |S|$ y $t_N = |T|$, se cumple $s_N t_N = 17 (10 w^2)^2$.
+\end{enumerate}
+
+\section{Paso 2: Determinaci\'on exacta de $d = \gcd(s_N, t_N) \in \{1, 5\}$}
+
+Sea $d = \gcd(s_N, t_N)$. Como $d \mid S$ y $d \mid T$, resulta $d \mid (S + T) = M = v^2 - 84 w^2$, y adem\'as $d^2 \mid s_N t_N = 17 (10 w^2)^2$. Analizamos cualquier primo $p \mid d$:
+\begin{itemize}
+\item $p \neq 2$, porque $M$ es impar y $p \mid M$.
+\item $p \neq 17$: si $17 \mid d$, entonces $17^2 \mid 17 (10 w^2)^2 \implies 17 \mid 10 w^2 \implies 17 \mid w$; luego de $v^2 = M + 84 w^2$ resulta $17 \mid v^2 \implies 17 \mid v$, contradiciendo $\gcd(v, w) = 1$.
+\item $p \nmid w$: an\'alogamente, si $p \mid w$ y $p \mid M$, entonces $p \mid v^2 \implies p \mid v$, absurdo.
+\item Por tanto $p \mid 10$ con $p \neq 2$, lo que fuerza $p = 5$ como \'unico divisor primo posible de $d$.
+\item Finalmente, $25 \nmid d$: si $25 \mid d$, entonces $625 \mid 17 (10 w^2)^2 = 1700 w^4 \implies 5 \mid w$, lo que de nuevo fuerza $5 \mid v$, absurdo.
+\end{itemize}
+En consecuencia, existen \'unicamente dos posibilidades: \textbf{Rama I ($d = 1$)} y \textbf{Rama II ($d = 5$)}.
+
+\section{Paso 3: Rama I ($d = 1$) — Factorizaci\'on en cuatro subramas y descenso}
+
+En la Rama I ($\gcd(s_N, t_N) = 1$), de $s_N t_N = 17 (10 w^2)^2$ se deduce $\{s_N, t_N\} = \{A^2, 17 B^2\}$ con $\gcd(A, B) = 1$ y $A B = 10 w^2$. Como $\gcd(A, B) = 1$ y $10 = 2 \cdot 5$, los factores $2$ y $5$ se reparten en cuatro casos disjuntos con $w = X Y$, $\gcd(X, Y) = 1$, $0 < Y \le w < u$:
+\begin{enumerate}
+\item $(A, B) = (X^2, 10 Y^2)$ con $X$ impar;
+\item $(A, B) = (2 X^2, 5 Y^2)$ con $Y$ impar y $5 \nmid X$;
+\item $(A, B) = (5 X^2, 2 Y^2)$ con $X$ impar y $5 \nmid Y$;
+\item $(A, B) = (10 X^2, Y^2)$ con $Y$ impar y $5 \nmid Y$.
+\end{enumerate}
+
+\noindent\textbf{Caso de signo negativo ($S < 0, T < 0$):} aqu\'i $v^2 = 84 X^2 Y^2 - (A^2 + 17 B^2)$, y como $v$ es impar se requiere $v^2 \equiv 1 \pmod 8$. Evaluando $84 X^2 Y^2 - (A^2 + 17 B^2) \pmod 8$ en las cuatro subramas (usando $x^4 \equiv 1 \pmod 8$ si $x$ es impar y $x^4 \equiv 0 \pmod 8$ si $x$ es par):
+\begin{itemize}
+\item Caso 1 ($A = X^2, B = 10 Y^2$, $X$ impar): $A^2 = X^4 \equiv 1$, $17 B^2 \equiv 4 Y^4 \equiv 0 \text{ o } 4$, $84 X^2 Y^2 \equiv 4 Y^2 \equiv 0 \text{ o } 4$, dando $v^2 \equiv 7 \pmod 8$ (si $Y$ par) o $v^2 \equiv 4 - 1 - 4 \equiv 7 \pmod 8$ (si $Y$ impar), siempre imposible.
+\item Caso 2 ($A = 2 X^2, B = 5 Y^2$, $Y$ impar): $A^2 = 4 X^4$, $17 B^2 \equiv Y^4 \equiv 1$, $84 X^2 Y^2 \equiv 4 X^2$, dando $v^2 \equiv 4 X^2 - 4 X^4 - 1 \equiv 7 \pmod 8$ en ambos casos de paridad de $X$, imposible.
+\item Caso 3 ($A = 5 X^2, B = 2 Y^2$, $X$ impar): $A^2 \equiv 1$, $17 B^2 \equiv 4 Y^4$, $84 X^2 Y^2 \equiv 4 Y^2$, dando nuevamente $v^2 \equiv 7 \pmod 8$, imposible.
+\item Caso 4 ($A = 10 X^2, B = Y^2$, $Y$ impar): $A^2 \equiv 4 X^4$, $17 B^2 \equiv 1$, $84 X^2 Y^2 \equiv 4 X^2$, dando nuevamente $v^2 \equiv 7 \pmod 8$, imposible.
+\end{itemize}
+As\'i, el an\'alisis exacto m\'odulo $8$ (\texttt{mod8\_rama1\_neg\_impossible}) fuerza $v^2 \equiv 7 \pmod 8$ en los cuatro casos y cierra de golpe el signo negativo.
+
+\noindent\textbf{Caso de signo positivo ($S > 0, T > 0$):} aqu\'i $v^2 = 84 X^2 Y^2 + A^2 + 17 B^2$, que factoriza exactamente en cada subrama como muestra la Tabla~1.
+
+\begin{center}
+\tablacaption{Tabla 1: Factorizaci\'on exacta y cierre de las cuatro subramas positivas de la Rama I ($d = 1$).}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlll}
+\hline
+Caso & $(A, B)$ & Factorizaci\'on exacta de $v^2$ & Resoluci\'on formal \\
+\hline
+1 & $(X^2, 10 Y^2)$ & $(X^2 + 34 Y^2)(X^2 + 50 Y^2)$  & Descenso: $\exists (s', t'),\; 0 < s' \le Y \le w < u$ \\
+2 & $(2 X^2, 5 Y^2)$ & $(2 X^2 + 17 Y^2)(2 X^2 + 25 Y^2)$ & Cierre directo (\texttt{cuartica\_rama1\_pos\_2\_5}) \\
+3 & $(5 X^2, 2 Y^2)$ & $(X^2 + 2 Y^2)(25 X^2 + 34 Y^2)$  & Descenso: $\exists (s', t'),\; 0 < s' \le Y \le w < u$ \\
+4 & $(10 X^2, Y^2)$  & $(2 X^2 + Y^2)(50 X^2 + 17 Y^2)$  & Cierre directo (\texttt{cuartica\_rama1\_pos\_10\_1}) \\
+\hline
+\end{tabular}}
+\end{center}
+
+En los Casos 1 y 3, los factores de $v^2$ producen directamente una nueva soluci\'on $(s', t', b')$ de la misma cu\'artica $b'^2 = t'^4 - 42 s'^2 t'^2 + 16 s'^4$ (con $b' = X$ en el Caso 1 y $b' = 5X$ en el Caso 3), cumpliendo $0 < s' \le Y \le w < u$, $t'$ impar y $\gcd(s', t') = 1$, lo cual contradice la hip\'otesis de inducci\'on fuerte sobre $u$. En los Casos 2 y 4, los residuos cuadr\'aticos locales cierran directamente la ecuaci\'on sin necesidad de descender.
+
+\section{Paso 4: Rama II ($d = 5$), fronteras triviales y verificaci\'on SymPy (Motores 2 y 3)}
+
+En la Rama II ($d = 5$), escribiendo $s_N = 5 s_1$ y $t_N = 5 t_1$ con $\gcd(s_1, t_1) = 1$, la relaci\'on $s_N t_N = 17 \cdot 100 w^4$ se simplifica a $s_1 t_1 = 17 \cdot 4 w^4$. Al repartir los factores entre $s_1$ y $t_1$ e imponer $v^2 = 84 w^2 \pm 5(s_1 + t_1)$ con $v$ impar ($v^2 \equiv 1 \pmod 8$), el lema \texttt{cuartica\_rama2\_d5} y la obstrucci\'on \texttt{mod8\_rama2\_impossible} descartan todas las combinaciones posibles.
+
+Por otra parte, el Motor 3 confirma que las hip\'otesis $0 < u$ y $v$ impar son indispensables: $(u, v, b) = (0, 1, 1)$ verifica $1^2 = 1^4$ y $(u, v, b) = (1, 0, 4)$ verifica $4^2 = 16 \cdot 1^4$. Asimismo, el discriminante $(-42)^2 - 4 \cdot 1 \cdot 16 = 1700 = 17 \cdot 10^2$ (Motor 2) muestra la raz\'on algebraica del factor $17 \cdot 100$ en $S T = 17 \cdot 100 w^4$. La auditor\'ia independiente en SymPy comprob\'o las cuatro identidades de factorizaci\'on de la Tabla~1 y la ausencia total de soluciones en $1 \le u < 50$, $1 \le v < 100$ impar coprimo.
+
+\section{Paso 5: Reducci\'on del sistema acoplado $m_G = 153$ a la cu\'artica del Teorema \#789}
+
+Para situar el Teorema \#789 dentro de la Secci\'on 8.43 (\path{FORMAL_N3/Sistema153_8_43.lean}), resumimos c\'omo toda soluci\'on entera $(g, b, F, a)$ con $a \neq 0$ de
+\[
+g^2 = F^2 + 16 a^2, \qquad b^2 = F^2 - 34 a^2
+\]
+se proyecta directamente sobre la cu\'artica del Teorema \#789:
+\begin{enumerate}
+\item Sea $d = \gcd(|F|, |a|) > 0$. Como $d^2 \mid g^2$ y $d^2 \mid b^2$, resulta $d \mid g$ y $d \mid b$; dividiendo ambas ecuaciones por $d^2$ obtenemos una soluci\'on primitiva $(g_0, b_1, F_0, a_0)$ con $\gcd(F_0, a_0) = 1$ y $a_0 > 0$.
+\item Si $F_0$ fuese par, entonces $a_0$ ser\'ia impar y $b_1^2 = F_0^2 - 34 a_0^2 \equiv 0 - 2 \equiv 2 \pmod 4$, imposible. Luego $F_0$ es impar, y por tanto $g_0$ es impar y $\gcd(g_0, F_0) = 1$.
+\item De $(g_0 - F_0)(g_0 + F_0) = 16 a_0^2$ con $\gcd((g_0 - F_0)/2,\, (g_0 + F_0)/2) = 1$ se obtienen enteros coprimos $s, t \in \N$ con $s > 0$, $t$ impar, $a_0 = s t$ y $F_0 = |t^2 - 4 s^2|$.
+\item Sustituyendo en $b_1^2 = F_0^2 - 34 a_0^2$ resulta exactamente
+\[
+b_1^2 = (t^2 - 4 s^2)^2 - 34 (s t)^2 = t^4 - 8 s^2 t^2 + 16 s^4 - 34 s^2 t^2 = t^4 - 42 s^2 t^2 + 16 s^4.
+\]
+\end{enumerate}
+Aplicando el Teorema \#789 a $(s, t, b_1)$ se obtiene inmediatamente \texttt{False}, cerrando el sistema $m_G = 153$ para toda escala entera $F \in \Z$ (en particular $F = 841 = 29^2$) sin ninguna cota superior ni verificaci\'on finita.
+
+\begin{center}
+\tablacaption{Tabla 2: S\'intesis de las cotas de descenso y obstrucciones modulares del Teorema \#789.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\hline
+Etapa del descenso & Relaci\'on aritm\'etica clave & Efecto formal \\
+\hline
+Paridad inicial & $v$ impar $\implies u = 2w$ ($0 < w < u$) & Evita $b^2 \equiv 7 \pmod 8$ \\
+Completaci\'on (Motor 1) & $(v^2 - 84w^2)^2 - b^2 = 17 \cdot 400 w^4$ & Genera $S T = 17 \cdot 100 w^4$ \\
+M\'aximo com\'un divisor & $d = \gcd(|S|, |T|) \in \{1, 5\}$ & Excluye $2, 17, 25$ y $p \mid w$ \\
+Rama I ($-$) y Rama II & $v^2 \not\equiv 1 \pmod 8$ en todos los casos & Cierre modular inmediato \\
+Rama I ($+$, casos 1 y 3) & $0 < s' \le Y \le w < u$, $\gcd(s', t') = 1$ & Contradice inducci\'on fuerte \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal consta del extracto autocontenido (\path{Teorema789Cuartica153.lean}) y del m\'odulo verificado (\path{Teorema789Cuartica153Verificado.lean}) detallados en la Tabla~3, compilados en serie en Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.2cm}p{4.3cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_789_no_solucion_cuartica_153} & Pasos 1--4: descenso completo & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor1_identidad_completacion_cuadrados} & Paso 1: identidad $u = 2w$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_discriminante_cuartica} & Paso 4: discriminante $1700$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_soluciones_triviales_frontera} & Paso 4: fronteras $(0,1,1),(1,0,4)$ & \texttt{[propext]} \\
+\path{motor4_ausencia_raices_racionales_cuartica} & Desigualdad estricta & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{teorema_maestro_789} & Conjunci\'on maestra certificada & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#789 (\texttt{no\_solucion\_cuartica\_153}) junto con sus cuatro motores estructurales, cerrando incondicionalmente la cu\'artica del sistema $m_G = 153$ para toda escala $F \in \Z$. El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}

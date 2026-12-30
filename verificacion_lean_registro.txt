@@ -1,0 +1,21 @@
+REGISTRO DE COMPILACION LEAN 4 — Teorema #789 de MILO
+=====================================================
+Fecha: 2026-12-30 (America/Bogota)
+Carpeta: 177_Teorema_789_No_Solucion_Cuartica_153
+Entorno: WSL2 + Lean 4.36.0 + Mathlib (/mnt/f/DEMOSTRACION/MILO_DATOS/Lean/mathlib4)
+Control de nucleos: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0
+
+Salida exacta de compilacion:
+=== 177_Teorema_789_No_Solucion_Cuartica_153 ===
+Teorema789Cuartica153_EXIT_1=0
+'Teorema789Cuartica153Verificado.teorema_789_no_solucion_cuartica_153' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema789Cuartica153Verificado.motor1_identidad_completacion_cuadrados' depends on axioms: [propext, Quot.sound]
+'Teorema789Cuartica153Verificado.motor2_discriminante_cuartica' depends on axioms: [propext, Quot.sound]
+'Teorema789Cuartica153Verificado.motor3_soluciones_triviales_frontera' depends on axioms: [propext]
+'Teorema789Cuartica153Verificado.motor4_ausencia_raices_racionales_cuartica' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema789Cuartica153Verificado.teorema_maestro_789' depends on axioms: [propext, Classical.choice, Quot.sound]
+Teorema789Cuartica153_EXIT_2=0

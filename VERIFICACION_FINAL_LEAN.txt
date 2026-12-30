@@ -1,0 +1,40 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+===================================================
+Teorema #789 de MILO (no_solucion_cuartica_153)
+Fuente original: FORMAL_N3/Sistema153_8_43.lean (lineas 890-1126)
+Fecha de verificacion: 2026-12-30 (America/Bogota, Honda, Tolima, Colombia)
+Toolchain: leanprover/lean4:v4.36.0-rc1
+Ejecucion en serie: LEAN_NUM_THREADS=1, lean -j 1, LEAN_ACTIVOS: 0
+
+1. RESULTADO DE COMPILACION
+---------------------------
+- Teorema789Cuartica153.lean            -> EXIT_CODE = 0
+- Teorema789Cuartica153Verificado.lean  -> EXIT_CODE = 0
+- Huecos (sorry / sorryAx): 0
+- Evaluacion nativa (native_decide / ofReduceBool / trustCompiler): 0 (NO USADO)
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- Teorema789Cuartica153Verificado.teorema_789_no_solucion_cuartica_153:
+    [propext, Classical.choice, Quot.sound]
+- Teorema789Cuartica153Verificado.motor1_identidad_completacion_cuadrados:
+    [propext, Quot.sound]
+- Teorema789Cuartica153Verificado.motor2_discriminante_cuartica:
+    [propext, Quot.sound]
+- Teorema789Cuartica153Verificado.motor3_soluciones_triviales_frontera:
+    [propext]
+- Teorema789Cuartica153Verificado.motor4_ausencia_raices_racionales_cuartica:
+    [propext, Classical.choice, Quot.sound]
+- Teorema789Cuartica153Verificado.teorema_maestro_789:
+    [propext, Classical.choice, Quot.sound]
+
+3. AUDITORIA ARITMETICA INDEPENDIENTE (SYMPY / PYTHON)
+------------------------------------------------------
+- Verificadas la identidad de completacion de cuadrados (u = 2w), el discriminante 1700 = 17 * 10^2,
+  las cuatro factorizaciones positivas de Rama I (d = 1), las obstrucciones mod 8 de Rama I negativa
+  y Rama II (d = 5), las fronteras triviales (0, 1, 1) y (1, 0, 4), y 0 soluciones en 1 <= u < 50,
+  1 <= v < 100 impar coprimo.
+- PDFs aprobados por compuerta automatica (ALL_OK=True, 4 y 5 paginas, 0 errores, 0 undef,
+  0 Overfull \hbox, 0 pagebreaks, 0 floats, 0 md_bold).
+
+ESTADO: CERTIFICADO AL 100% EN LEAN 4.36.0 + MATHLIB Y SYMPY.

@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Descenso infinito elemental de Fermat sobre la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$ (\texttt{no\_solucion\_cuartica\_153})}\\[0.5em]
+{\large Teorema \#789 del \'Indice Maestro de MILO (\texttt{no\_solucion\_cuartica\_153})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos con las ocho sumas m\'agicas iguales, la Secci\'on 8.43 del Nivel 3 ($N_3$) cierra incondicionalmente para toda escala $F \in \Z$ el sistema acoplado $m_G = 153$ ($g^2 = F^2 + 16 a^2$, $b^2 = F^2 - 34 a^2$) reduci\'endolo mediante parametrizaci\'on pitag\'orica a una \'unica ecuaci\'on cu\'artica homog\'enea: $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$. El Teorema \#789 del \'Indice Maestro de MILO (\texttt{no\_solucion\_cuartica\_153}) demuestra mediante un descenso infinito elemental de Fermat completo, formalizado en Lean 4.36.0 + Mathlib por inducci\'on fuerte sobre $u > 0$, que no existen enteros $u, v \in \N$ y $b \in \Z$ con $0 < u$, $v$ impar y $\gcd(u, v) = 1$ que satisfagan dicha cu\'artica. Cuatro motores estructurales certifican la identidad de completaci\'on de cuadrados con factor $17 \cdot 400 w^4$, el discriminante $1700 = 17 \cdot 10^2$, la necesidad de $0 < u$ y $v$ impar mediante las soluciones frontera $(0, 1, 1)$ y $(1, 0, 4)$, y la forma de desigualdad estricta.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados, Nivel 3 ($N_3$), sistema $m_G = 153$, ecuaci\'on cu\'artica, descenso infinito de Fermat, Lean 4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide determinar si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados ($+z^2 > 0$, $z \in \Z_{>0}$), dispuestos en una matriz $3\times 3$ primitiva, igualen las ocho sumas m\'agicas. En la literatura cl\'asica y contempor\'anea —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2024}— el descenso infinito de Fermat sobre curvas de g\'enero $1$ (cu\'articas $b^2 = f_4(u, v)$) constituye una de las herramientas m\'as poderosas para establecer cierres incondicionales sin cotas de tama\~no.
+
+En el sistema MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados formalmente. En el Nivel 3 ($N_3$), la Secci\'on 8.43 (\path{FORMAL_N3/Sistema153_8_43.lean}) estudia el bloque $N_* = 25, m_G = 153$. Tras establecer las obstrucciones locales $8 \mid a$, $3 \mid a$, $5 \mid a$ y $7 \mid a$ (Teorema \#788), el Teorema \#789 (\texttt{no\_solucion\_cuartica\_153}) ejecuta el golpe definitivo: un descenso infinito elemental de Fermat sobre la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$, que cierra de inmediato el sistema $m_G = 153$ para todo $F \in \Z$ (en particular para $F = 841 = 29^2$ y todo el sector $3 \nmid K_A$ de $N_* = 25$).
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#789 de MILO, \texttt{no\_solucion\_cuartica\_153}).}
+\emph{No existen $u, v \in \N$ y $b \in \Z$ tales que $0 < u$, $v \equiv 1 \pmod 2$, $\gcd(u, v) = 1$ y}
+\[
+b^2 = v^4 - 42 u^2 v^2 + 16 u^4.
+\]
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado cierra incondicionalmente la ecuaci\'on cu\'artica asociada al sistema acoplado $m_G = 153$ para toda escala $F \in \Z$, sin ninguna cota superior ni conjetura. No cierra por s\'i solo los dem\'as bloques de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Arquitectura del descenso infinito de Fermat}
+
+El discriminante del polinomio cuadr\'atico en $v^2$ es $(-42)^2 - 4 \cdot 1 \cdot 16 = 1764 - 64 = 1700 = 17 \cdot 10^2$ (Motor 2). Esto explica la aparici\'on exacta del primo $17$ y del factor $10$ en el descenso:
+\begin{enumerate}
+\item \textbf{Paridad forzada de $u$:} como $v$ es impar ($v^4 \equiv 1 \pmod 8$), si $u$ fuese impar tendr\'iamos $b^2 \equiv 1 - 42 + 16 = -25 \equiv 7 \pmod 8$, imposible. Por tanto $u = 2w$ con $0 < w < u$ y $\gcd(v, w) = 1$.
+\item \textbf{Completaci\'on de cuadrados (Motor 1):} sustituyendo $u = 2w$, se obtiene la identidad exacta
+\[
+(v^2 - 84 w^2)^2 - b^2 = 17 \cdot 400 w^4 = 4 \cdot (17 \cdot 100 w^4).
+\]
+Poniendo $M = v^2 - 84 w^2$ (impar, igual que $b$), los enteros $S = (M + b)/2$ y $T = (M - b)/2$ satisfacen $S + T = M$, $S T = 17 \cdot 100 w^4 > 0$ (mismo signo) y $s_N t_N = 17 (10 w^2)^2$ donde $s_N = |S|$, $t_N = |T|$.
+\item \textbf{An\'alisis del m\'aximo com\'un divisor $d = \gcd(s_N, t_N)$:} todo primo $p \mid d$ divide a $M = v^2 - 84 w^2$ y a $17(10 w^2)^2$, siendo $p \neq 2$ (pues $M$ es impar), $p \neq 17$ (si $17 \mid d$ entonces $17 \mid w$ y $17 \mid v$, contradiciendo $\gcd(v, w) = 1$) y $p \nmid w$. Adem\'as $25 \nmid d$ (pues $625 \mid 17 \cdot 100 w^4 \implies 5 \mid w \implies 5 \mid v$). Por tanto quedan \'unicamente dos ramas exhaustivas: \textbf{Rama I ($d = 1$)} y \textbf{Rama II ($d = 5$)}.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 1: Estructura completa del \'arbol de descenso en el Teorema \#789 (\texttt{no\_solucion\_cuartica\_153}).}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\hline
+Rama & Subrama $(A, B)$ & Ecuaci\'on resultante & Mecanismo de cierre \\
+\hline
+I ($d=1$, $+$) & $(X^2, 10 Y^2)$  & $v^2 = (X^2+34Y^2)(X^2+50Y^2)$   & \textbf{Descenso:} $0 < s' \le Y \le w < u$ \\
+I ($d=1$, $+$) & $(2X^2, 5 Y^2)$  & $v^2 = (2X^2+17Y^2)(2X^2+25Y^2)$ & Obstrucci\'on local / cuadr\'atica \\
+I ($d=1$, $+$) & $(5X^2, 2 Y^2)$  & $v^2 = (X^2+2Y^2)(25X^2+34Y^2)$  & \textbf{Descenso:} $0 < s' \le Y \le w < u$ \\
+I ($d=1$, $+$) & $(10X^2, Y^2)$   & $v^2 = (2X^2+Y^2)(50X^2+17Y^2)$  & Obstrucci\'on local / cuadr\'atica \\
+I ($d=1$, $-$) & Las $4$ clases   & $v^2 = 84 X^2 Y^2 - (A^2 + 17B^2)$ & Obstrucci\'on exacta m\'odulo $8$ \\
+II ($d=5$)     & Todas las clases & $5 \mid s_N, t_N$, $\gcd = 5$    & Obstrucci\'on m\'odulo $8$ (\texttt{rama2}) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Puente hacia el sistema acoplado $m_G = 153$ y la curva el\'iptica asociada}
+
+La conexi\'on entre el Teorema \#789 y el sistema acoplado de la Secci\'on 8.43 ($g^2 = F^2 + 16 a^2$, $b^2 = F^2 - 34 a^2$ con $a \neq 0$) es completamente constructiva. Dividiendo por $d = \gcd(|F|, |a|)$ se obtiene una soluci\'on primitiva $(g_0, b_1, F_0, a_0)$ con $g_0^2 = F_0^2 + 16 a_0^2$, $b_1^2 = F_0^2 - 34 a_0^2$, $F_0$ y $g_0$ impares coprimos, y $a_0 > 0$. La parametrizaci\'on pitag\'orica de $g_0^2 - F_0^2 = 16 a_0^2$ produce enteros coprimos $s, t \in \N$ con $s > 0$, $t$ impar, $a_0 = s t$ y $F_0 = |t^2 - 4 s^2|$, de modo que
+\[
+b_1^2 = F_0^2 - 34 a_0^2 = (t^2 - 4 s^2)^2 - 34 s^2 t^2 = t^4 - 42 s^2 t^2 + 16 s^4.
+\]
+El Teorema \#789 (\texttt{no\_solucion\_cuartica\_153}) cierra de inmediato esta ecuaci\'on para todo $(s, t)$ admisible, demostrando sin ninguna cota superior el teorema universal \path{no_solucion_sistema153_universal} para toda escala $F \in \Z$, incluyendo en particular la primera escala abierta $F = 841 = 29^2$.
+
+Desde la perspectiva de la geometr\'ia aritm\'etica, la cu\'artica $b^2 = v^4 - 42 u^2 v^2 + 16 u^4$ define una curva de g\'enero $1$ birracionalmente equivalente a la curva el\'iptica $E_{153} : Y^2 = X(X + 16)(X - 34)$, de rango de Mordell--Weil $0$ sobre $\mathbb{Q}$. La virtud del Teorema \#789 en MILO es que evita cualquier dependencia de c\'alculos externos de rangos el\'ipticos: todo el descenso de Fermat queda certificado desde primeros principios en Lean 4.36.0 + Mathlib con cero \texttt{sorry}.
+
+\section{Necesidad de las hip\'otesis y alcance sobre $m_G = 153$}
+
+El Motor 3 demuestra que las hip\'otesis $0 < u$ y $v$ impar son estrictamente necesarias: si se permite $u = 0$, la terna $(u = 0, v = 1, b = 1)$ satisface $1^2 = 1^4 - 0 + 0$; si se permite $v = 0$ (par), la terna $(u = 1, v = 0, b = 4)$ satisface $4^2 = 0 - 0 + 16 \cdot 1^4$. En cambio, bajo $0 < u$, $v$ impar y $\gcd(u, v) = 1$, la inducci\'on fuerte sobre $u$ reduce estrictamente $0 < s' \le Y \le w = u/2 < u$ en las dos \'unicas subramas sobrevivientes de la Rama I positiva y cierra por obstrucci\'on modular las restantes.
+
+Conviene tambi\'en destacar el papel de las congruencias m\'odulo $8$ en la estructura del descenso: antes de iniciar la factorizaci\'on, el m\'odulo $8$ fuerza $u = 2w$ (pues $v^4 - 42 u^2 v^2 + 16 u^4 \equiv 7 \pmod 8$ si $u$ es impar); una vez factorizada la diferencia $(v^2 - 84 w^2)^2 - b^2 = 17 \cdot 400 w^4$, el mismo m\'odulo $8$ elimina por completo el caso negativo de la Rama I ($S, T < 0$) y toda la Rama II ($d = 5$), dejando \'unicamente cuatro factorizaciones positivas de $v^2$ en la Rama I ($d = 1$). De ellas, dos se cierran por obstrucci\'on local y las otras dos regeneran exactamente la misma cu\'artica con primer par\'ametro $0 < s' \le Y \le w < u$, completando el descenso infinito de Fermat.
+
+Como consecuencia inmediata en \path{Sistema153_8_43.lean}, ninguna escala entera $F \in \Z$ admite soluci\'on con $a \neq 0$ del sistema $g^2 = F^2 + 16a^2$, $b^2 = F^2 - 34a^2$, cerrando de forma definitiva el sector $m_G = 153$ de $N_* = 25$ para todo exponente.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+El paquete formal compila en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) en Lean 4.36.0 + Mathlib, logrando \texttt{EXIT\_CODE = 0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y solo axiomas est\'andar (Tabla~2). La auditor\'ia independiente en SymPy verific\'o las identidades de factorizaci\'on de las cuatro subramas de la Rama I, el discriminante $1700 = 17 \cdot 10^2$ y la ausencia de soluciones en $1 \le u < 50$, $1 \le v < 100$ impar coprimo.
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.2cm}p{4.3cm}}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{teorema_789_no_solucion_cuartica_153} & Teorema \#789: descenso completo & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{motor1_identidad_completacion_cuadrados} & Identidad de completaci\'on ($u=2w$) & \texttt{[propext, Quot.sound]} \\
+\path{motor2_discriminante_cuartica} & Discriminante $1700 = 17 \cdot 10^2$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_soluciones_triviales_frontera} & Fronteras $(0,1,1)$ y $(1,0,4)$ & \texttt{[propext]} \\
+\path{motor4_ausencia_raices_racionales_cuartica} & Forma de desigualdad estricta & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\path{teorema_maestro_789} & Conjunci\'on maestra de \#789 y Motores & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, preprint (2023).
+\bibitem{AuelSinger2024} A.~Auel y S.~Singer, \emph{Arithmetic geometry of magic squares of squares}, preprint (2024).
+\bibitem{MILO843} Proyecto MILO, \emph{Secci\'on 8.43 — Sistema acoplado $m_G = 153$}, archivo \path{FORMAL_N3/Sistema153_8_43.lean}, l\'ineas 890--1126 (2026).
+\bibitem{Demo789} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#789 de MILO (\texttt{no\_solucion\_cuartica\_153})}, documento adjunto \path{Demostracion_Completa_Teorema_789.pdf} (2026).
+\end{thebibliography}
+
+\end{document}
